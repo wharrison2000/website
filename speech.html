@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changing the Face of the Internet</title>
+<meta name="description" content="A speech by William Harrison, founder of Choice Working Group, on trust, receiver's choice and the Sender Passport.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #1c2230;
+    --ink-soft: #4a5266;
+    --paper: #f7f5f0;
+    --panel: #ffffff;
+    --line: #d8d3c6;
+    --accent: #8a1f2b;
+    --accent-soft: #f1e2e0;
+    --gold: #a9822f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(236,231,216,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .wordmark{
+    font-family:'Fraunces', serif; font-weight:700; font-size:19px;
+    letter-spacing:0.01em; display:flex; align-items:center; gap:10px;
+    text-decoration:none; color:var(--ink);
+  }
+  .wordmark .mark{
+    width:26px; height:26px; border-radius:50%; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .wordmark .mark img{
+    width:100%; height:100%; object-fit:contain; display:block;
+  }
+  .nav-links{display:flex; align-items:center; gap:28px; font-size:14.5px;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  .nav-links a:hover{color:var(--ink);}
+  .btn-charter{
+    border:1px solid var(--ink); padding:9px 18px; border-radius:3px;
+    font-size:13.5px; letter-spacing:0.02em; text-decoration:none; color:var(--ink);
+    font-weight:500; transition:all .18s;
+  }
+  .btn-charter:hover{background:var(--ink); color:var(--paper);}
+
+  header.masthead {
+    border-bottom: 3px solid var(--ink);
+    padding: 56px 0 28px;
+    margin-bottom: 48px;
+  }
+
+  .kicker {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    line-height: 1.08;
+    margin: 0 0 18px;
+    max-width: 15ch;
+  }
+
+  .dek {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  nav.crumbs {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  nav.crumbs a { color: var(--ink-soft); }
+
+  section { margin-bottom: 56px; }
+
+  h2 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+
+  p { max-width: 68ch; }
+
+    footer {
+    border-top: 3px solid var(--ink);
+    padding-top: 24px;
+    margin-top: 64px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 768px){
+    .nav-row{ padding:14px 20px; flex-wrap:wrap; gap:10px; }
+    .nav-links{ font-size:13px; gap:16px; flex-wrap:wrap; row-gap:8px; }
+    .wrap{ padding:0 20px 80px; }
+  }
+
+
+  @media (max-width: 480px){
+    .wordmark{ font-size:16px; }
+    .nav-links{ font-size:12px; gap:12px; }
+    header.masthead{ padding:36px 0 20px; }
+    h1{ font-size:clamp(1.7rem, 8vw, 2.2rem); }
+    .dek{ font-size:1rem; }
+  }
+
+  /* ---- Nav fit (room for the Explainer link) ---- */
+  @media (min-width: 1121px){
+    .nav-links{ gap:16px; font-size:14px; }
+    .nav-links a, .wordmark{ white-space:nowrap; }
+  }
+  @media (min-width: 769px) and (max-width: 1120px){
+    .nav-row{ flex-direction:column; align-items:flex-start; gap:12px; padding:16px 20px; }
+    .nav-links{ flex-wrap:wrap; gap:8px 20px; font-size:13.5px; }
+  }
+  @media (max-width: 768px){
+    .nav-row{ flex-direction:column; align-items:flex-start; gap:12px; padding:16px 20px; }
+    .nav-links{ flex-wrap:wrap; gap:14px 20px; font-size:13.5px; }
+    .btn-charter{ padding:7px 14px; font-size:12.5px; }
+  }
+  @media (max-width: 480px){
+    .nav-row{ padding:12px 16px; }
+    .wordmark{ font-size:16px; }
+    .nav-links{ gap:10px 12px; font-size:12px; }
+    .btn-charter{ padding:7px 14px; font-size:12px; }
+  }
+
+  /* ---- Nav link style: larger italic serif (keep this block LAST) ---- */
+  /* Wordmark on its own line, links on the line below */
+  .nav-row,
+  .nav-row[class]{
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+  }
+  .nav-links a:not(.btn-charter){
+    font-family:'Source Serif 4', Georgia, serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1rem !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+  /* Spacing between links: first number = between rows, second = between links */
+  .nav-links{
+    flex-wrap:wrap !important;
+    gap:6px 14px !important;
+  }
+
+  /* ---- Speech page ---- */
+  h1{ max-width:16ch; }
+  .byline{ display:flex; align-items:center; gap:16px; margin-top:26px; }
+  .byline img{ width:64px; height:64px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
+  .byline strong{ display:block; font-family:'Source Serif 4', serif; font-size:1.1rem; }
+  .byline span{ color:var(--ink-soft); font-size:0.92rem; }
+  .contents{ background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--gold); padding:24px 30px; margin-bottom:56px; }
+  .contents h2{ font-size:1.15rem; border:0; padding:0; margin:0 0 10px; }
+  .contents ol{ margin:0; padding-left:1.3em; columns:2; column-gap:40px; }
+  .contents li{ padding:5px 0; break-inside:avoid; }
+  .contents a{ color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--gold); }
+  .speech{ font-size:1.09rem; line-height:1.7; }
+  .speech section{ scroll-margin-top:120px; }
+  .speech h2{ font-size:1.8rem; line-height:1.2; }
+  .speech h3{ font-family:'Source Serif 4', serif; font-size:1.25rem; line-height:1.3; margin:34px 0 8px; color:var(--accent); }
+  .speech p{ margin:0 0 1.05em; }
+  .speech ul{ max-width:66ch; padding-left:1.2em; }
+  .speech li{ margin-bottom:8px; }
+  .speech a, footer a{ color:var(--accent); overflow-wrap:anywhere; }
+  .speech blockquote{ font-family:'Source Serif 4', serif; font-style:italic; font-weight:600; font-size:clamp(1.45rem,4vw,2rem); line-height:1.25; color:var(--accent); margin:34px 0; max-width:26ch; text-wrap:balance; }
+  .join{ background:var(--ink); color:var(--paper); padding:32px; }
+  .join h2{ border:0; padding:0; margin:0 0 8px; }
+  .join p{ margin:0 0 20px; }
+  .join a{ display:inline-block; background:var(--paper); color:var(--ink); padding:12px 22px; border-radius:3px; text-decoration:none; font-weight:600; }
+  footer ul{ padding-left:1.2em; }
+  footer li{ margin-bottom:6px; }
+  @media (max-width:640px){ .contents ol{ columns:1; } .contents{ padding:20px; } .speech{ font-size:1.03rem; } .speech section{ scroll-margin-top:190px; } }
+  @media (max-width:768px){ header.nav{ position:static; } .speech section{ scroll-margin-top:20px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a href="index.html" class="wordmark"><span class="mark"><img src="Stamplogo.jpg" alt="Sender Passport logo"></span> Sender Verified</a>
+  <nav class="nav-links">
+  <a href="index.html#film">How it works</a>
+  <a href="explainer.html">Explainer</a>
+  <a href="index.html#pillars">A Framework</a>
+  <a href="index.html#boards">Discussion</a>
+  <a href="founders.html">Founders</a>
+  <a href="fraud-problem.html">The Problem</a>
+  <a href="ai-bot-control.html">AI</a>
+  <a href="resources.html">Links</a>
+  <a href="open.html">Open Letter</a>
+  <a href="speech.html">Speech</a>
+  <a href="support-us.html">Support</a>
+  <a class="btn-charter" href="index.html#signup">Get Updates</a>
+</nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">Choice Working Group</div>
+    <h1>Changing the Face of the Internet</h1>
+    <p class="dek">A speech about trust, how it was broken, and putting the choice of who gets in back in the hands of the receiver.</p>
+    <div class="byline"><img src="founder-photo.jpg" alt="William Harrison"><div><strong>William Harrison</strong><span>Founder, Choice Working Group</span></div></div>
+  </header>
+
+  <nav class="contents" aria-label="In this speech">
+    <h2>In this speech</h2>
+    <ol>
+      <li><a href="#knock">A knock at the door</a></li>
+      <li><a href="#cost">What the mask costs us</a></li>
+      <li><a href="#trust">Trust, and how it was broken</a></li>
+      <li><a href="#before">We’ve done this before</a></li>
+      <li><a href="#horsepower">Why now: we finally have the horsepower</a></li>
+      <li><a href="#passport">The Sender Passport</a></li>
+      <li><a href="#questions">The hard questions</a></li>
+      <li><a href="#face">Give it a face</a></li>
+    </ol>
+  </nav>
+
+  <main class="speech">
+  <section id="knock">
+    <h2>A knock at the door</h2>
+    <p>Thank you. Thank you for being here.</p>
+    <p>I want to start with a knock at the door.</p>
+    <p>Picture it. You’re at home. It’s evening. Somebody knocks. What do you do?</p>
+    <p>You look. You look through the window, or the peephole, or these days at the little camera on your phone. And before you ever touch that lock, you ask one question. You’ve asked it your whole life. Your mother taught it to you.</p>
+    <blockquote>Who is it?</blockquote>
+    <p>If the person won’t answer, you don’t open the door. If the person says, “I’m from the bank,” and he’s wearing a ski mask, you don’t open the door. You don’t need a degree in computer science to make that decision. You need a face, and you need a name.</p>
+    <p>Now think about your phone. Think about your email. Think about every text message you got this week.</p>
+    <p>Somebody knocked. Somebody knocked maybe fifty times today. And every one of them was wearing a mask.</p>
+    <p>Some of those masks looked like your bank. Some looked like the post office. Some looked like your grandson. And the system that delivered that knock to your door, the most powerful communications system human beings have ever built, had nothing to tell you about who was standing there.</p>
+    <p>There’s a <a href="https://en.wikipedia.org/wiki/On_the_Internet,_nobody_knows_you%27re_a_dog">famous cartoon from 1993</a>. Two dogs are sitting at a computer, and one of them says to the other, “On the Internet, nobody knows you’re a dog.” We all laughed. It was charming.</p>
+    <p>It’s been more than thirty years. It isn’t a dog on the other end anymore. And nobody’s laughing.</p>
+    <p>My name is William Harrison. I founded Choice Working Group. I spent decades in internet security, many of them at Cisco Systems, working with internet service providers around the world. I’m one of the many people who helped build and run the pipes. So when I tell you those pipes have a problem, I’m not throwing rocks at somebody else’s house. I’m telling you about my own.</p>
+    <p>We built an internet that could carry anything, to anyone, anywhere, in a fraction of a second. It was a marvel then, and it’s a marvel now. But we left something out.</p>
+    <p>We never gave it a face.</p>
+    <p>The internet knows where a message is going. It has some idea of the last place the message came from. But who sent it? Who is actually responsible for it? For most of what lands in front of you, the honest answer is: we don’t know, and we never asked.</p>
+    <p>I want us to start asking.</p>
+    <p>Over the next half hour, I’ll tell you what that missing face has cost us, in money and in trust. I’ll tell you why we can fix it now, when we couldn’t before. I’ll show you an idea called the Sender Passport. And I’ll ask for your help.</p>
+  </section>
+
+  <section id="cost">
+    <h2>What the mask costs us</h2>
+    <p>Let’s talk about the cost.</p>
+    <p>The FBI runs an office called the Internet Crime Complaint Center. When somebody gets robbed online and reports it, that’s where the report goes. Every year they add it all up.</p>
+    <p>In 2024, Americans reported losing 16.6 billion dollars.</p>
+    <p>In 2025, it was 20.9 billion. That’s up 26 percent in a single year.</p>
+    <p>They took in more than a million complaints. That’s a first in the history of the center. It works out to about one every thirty seconds.</p>
+    <p>Let me bring that down to this room. In the half hour we’re spending together, at the 2025 pace, Americans will report losing about 1.2 million dollars. By the time I sit down, it’s gone.</p>
+    <p>And that’s only what gets reported. We know a great many people never report it at all. They’re embarrassed. They don’t tell the FBI. They don’t tell their kids. They just quietly change how they live.</p>
+    <p>Who gets hurt? Everybody. But look at who gets hurt the worst. Americans over sixty reported about 7.7 billion dollars in losses that year. I’m 67 years old. That’s my generation. Those are the people who saved for forty years, who did what they were told to do, who paid off the house and put a little away. And somebody they never met, wearing the face of somebody they trusted, took it in an afternoon.</p>
+    <p>Now, I want you to notice something about these crimes. We talk about hackers. We picture somebody in a dark room breaking through a firewall. But the most common complaint the FBI gets isn’t about breaking in. It’s phishing and spoofing. It’s pretending.</p>
+    <blockquote>The crook doesn’t pick the lock. He knocks, and he lies about who he is, and we open the door.</blockquote>
+    <p>The romance scam works because he isn’t who he says he is. People have lost their savings to a man they believed was a professional football player, and he was nothing of the kind. The fake investment advisor works because she isn’t who she says she is. The call from the bank’s “fraud department” works because it isn’t the bank.</p>
+    <p>And I have to tell you, it’s about to get worse. For the first time, the FBI’s report has a section on artificial intelligence. More than 22,000 complaints. Close to 900 million dollars. A computer can now copy a voice from a short recording. It can call you up and sound like your daughter, crying, asking for help.</p>
+    <p>For years we’ve told people, “Look for the bad spelling. Look for the funny grammar.” That advice is finished. The machine spells better than I do.</p>
+    <p>So what have we done about it? Mostly, we’ve put the job on the victim. We send people to training. We tell them to be careful. We tell an eighty-year-old widow to examine the header on an email.</p>
+    <p>Think about that. We built a system that hides who’s calling, and then we blame the person who answers.</p>
+    <p>It’s time to fix this one in the system.</p>
+  </section>
+
+  <section id="trust">
+    <h2>Trust, and how it was broken</h2>
+    <p>But money isn’t the worst of what’s been stolen. The worst of it is trust.</p>
+    <p>The early internet ran on trust. The first people on it were researchers and universities, and a lot of them knew each other by name. If a message said it came from a colleague down the hall, it did. Nobody built in a way to check, because nobody thought we’d need one.</p>
+    <p>Then we invited the whole world in, and we never changed that part. We kept the honor system, and we handed it to people with no honor.</p>
+    <p>And look at what they did with it. They took the name of your bank, and used it against you. They took the name of the Social Security office. They took your church, your boss, your own grandchild’s voice. They didn’t just steal from us. They used the people and the places we trust as the crowbar.</p>
+    <p>That’s a violation. If you’ve ever had your house broken into, you know the feeling. It isn’t the television you miss. It’s that you don’t feel right in your own home anymore.</p>
+    <p>The honest people pay for it, too. The real bank calls, and you hang up. The doctor’s office calls with your test results, and you let it ring.</p>
+    <p>So how do you get trust back? Not with a slogan. Not by telling people to be more trusting. You get it back the way you do with anybody who’s let you down. You check. President Reagan liked an old Russian proverb: trust, but verify. The internet gave us the first half, and skipped the second.</p>
+    <p>The Sender Passport is the second half. It doesn’t ask you to trust a stranger. It lets you see who’s been checked, how well they were checked, and who’s standing behind them. Then trust is something a sender earns, and something a sender can lose.</p>
+  </section>
+
+  <section id="before">
+    <h2>We’ve done this before</h2>
+    <p>Now, some people will tell you it can’t be done. The internet’s too big. It’s too late. The horse is out of the barn.</p>
+    <p>I’d like to tell you about two times we did it.</p>
+    <p>Here’s the first one. Go back to the 1990s, when people were scared to death to type a credit card number into a website. And they were right to be. You had no way to know if that store was really the store.</p>
+    <p>So the industry came up with a certificate. Think of it as a notarized ID card for a website. An outside authority checks that the site controls the name it claims, and signs off on it. Your browser checks that signature before the page ever loads. That’s what the little padlock was about.</p>
+    <p>So we solved half the problem. When you go out and visit a website, you can check the name on the door. But when somebody comes knocking on <em>your</em> door, you’ve got nothing like it.</p>
+    <p>Here’s the second time. The telephone.</p>
+    <p>You remember when caller ID came along, and we trusted it. If the phone said it was the sheriff’s office, it was the sheriff’s office. Then the crooks figured out they could type in any number they wanted. Your phone would ring, and it would be your own area code, your own neighborhood, sometimes your own number. And it was all a lie.</p>
+    <p>So in 2019, Congress passed a law called the TRACED Act. Both parties. I’ll say that again, because you don’t hear it much: both parties. And the Federal Communications Commission told the phone companies that by June 30th of 2021, they had to start vouching for calls on their modern networks.</p>
+    <p>The engineers have a name for the system. They call it STIR/SHAKEN. Yes, like James Bond’s martini. Engineers do have a sense of humor. We just don’t let it out much.</p>
+    <p>Here’s how it works, in plain English. When a call starts, the phone company puts a signed stamp on it. And that stamp comes in three grades.</p>
+    <ul>
+      <li><strong>Grade A</strong> says: “This is my customer, and I know they have the right to use this number.”</li>
+      <li><strong>Grade B</strong> says: “This is my customer, but I can’t vouch for the number.”</li>
+      <li><strong>Grade C</strong> says: “This came through my network, and I can’t tell you much more than that.”</li>
+    </ul>
+    <p>That’s all it is. The company that carries the call has to say what it knows about the caller.</p>
+    <p>Now, I promised you straight talk. Did that end robocalls? No. You know it didn’t. Your phone probably buzzed while I was talking. Older parts of the phone network couldn’t carry the stamp. Some companies stamped things they shouldn’t have. It’s not a finished job.</p>
+    <p>But look at what it proved. It proved that carriers who compete with each other every day can agree on one way to vouch for a caller. It proved Congress can act. It proved you can add identity to a giant network that’s already running, without shutting it down for so much as a minute.</p>
+    <p>And it taught us the lesson I want you to hold on to: a stamp only helps if it follows the message all the way to your door, and if there’s a real consequence for lying on it.</p>
+    <p>So we’ve done it for websites. We’ve started doing it for phone calls. The question is why we’d stop there.</p>
+  </section>
+
+  <section id="horsepower">
+    <h2>Why now: we finally have the horsepower</h2>
+    <p>Now, a fair person might ask me, “William, if this is such a good idea, why didn’t you fellas do it thirty years ago?”</p>
+    <p>Part of the answer is horsepower.</p>
+    <p>Checking a digital signature is arithmetic. It’s a lot of arithmetic, with very big numbers. In the 1990s, that was heavy lifting. Companies bought special hardware just to handle the secure pages on their websites. A lot of sites locked down the checkout page and left everything else wide open, because securing all of it cost too much. If you’d told me then to check the identity behind every message coming into every house in America, I’d have told you the machines would choke on it.</p>
+    <p>They would have. They won’t now.</p>
+    <p>The processor, the CPU, is the engine in the machine. And that engine has grown up. Today’s chips have special circuits built right into the silicon to do this kind of math. Back in 2010, Google turned on encryption for everybody’s Gmail. They didn’t buy extra machines to do it. They said it took less than one percent of the processor’s effort.</p>
+    <p>That was 2010.</p>
+    <p>Today, a small, low-cost chip, the same family of chip you’ll find in a lot of home internet boxes, can check thousands of signatures in a single second. Thousands. How many messages does your house get in a day?</p>
+    <p>That’s what makes the Sender Passport practical. The check can happen right there in the internet box in your living room, before you’d ever notice. We used to have a good reason for not checking. The hardware couldn’t carry the load.</p>
+    <p>Well, now it can. Some of the older boxes will have to be swapped out, and I won’t pretend otherwise. But the internet companies already swap those boxes as they upgrade. We can build this into the next one.</p>
+    <p>And remember, the crooks have the new horsepower, too. They’re using it to copy voices. It’s about time we put some of it to work for the folks at home.</p>
+    <p>So we’ve got the need. We’ve got the example. We’ve got the engine. Here’s what we want to build with it.</p>
+  </section>
+
+  <section id="passport">
+    <h2>The Sender Passport</h2>
+    <p>Here’s the idea. We call it the Sender Passport.</p>
+    <p>When you travel to another country, you carry a passport. It doesn’t say you’re a good person. It doesn’t say what you’re going to do when you get there. It says one thing: somebody checked, and this is who you are. And the officer at the desk decides whether to let you in.</p>
+    <p>The Sender Passport does that for messages. An email, a text, a call, whatever comes next. The sender carries a digital credential. That credential is signed, so it can’t be forged the way a name on an email can be forged. And it gets checked before the message gets to you.</p>
+    <p>Let me walk you through it in four steps.</p>
+    <h3>Step one: somebody checks.</h3>
+    <p>A person or a business who wants a passport proves who they are. And it’s not once and done. The way we’ve drawn it up, an individual proves it again every two years. People move. Companies get sold. A passport that never expires isn’t worth much.</p>
+    <h3>Step two: somebody signs.</h3>
+    <p>There’s a chain of trust. At the very top is a root, and we keep it locked away and offline, because it’s the crown jewels. Under that are regional authorities. Under them are the internet service providers, the companies you already pay every month. And they issue the credential to the sender. Every link in that chain can be checked by the link above it. If one link goes bad, you cut that link. You don’t lose the whole chain.</p>
+    <h3>Step three: somebody looks.</h3>
+    <p>This is the part I care about the most, so stay with me.</p>
+    <p>You’ve got a box at home. Your internet company gave it to you. It might be a cable modem, or a fiber box, or a little cellular unit sitting in the window. Engineers call it the home gateway, and that’s a good name, because that’s what it is. It’s the gate. Everything that comes into your house from the internet comes through it.</p>
+    <p>Right now, that gate just swings open for everybody. We want to put a gatekeeper on it.</p>
+    <p>That’s where the check belongs. Not on your grandmother’s laptop. Not in some app she has to download and update and remember the password to. Put it in the gateway, one time, and it covers what comes into the house over that connection: the computer, the tablet, the television. She doesn’t have to buy anything or learn anything. The internet company keeps it up to date for her.</p>
+    <p>The message arrives. The box looks at the passport. Is it real? Is it current? Has it been cancelled? That happens before anything lands on your screen.</p>
+    <h3>Step four: you decide.</h3>
+    <p>I want to say that one again. <em>You</em> decide.</p>
+    <p>The government doesn’t decide. The phone company doesn’t decide. I sure don’t decide. You set it the way you want it. Maybe you want everything to come through, and you just want a label that says “verified” or “not verified.” That’s fine. Maybe you want the unverified mail in a separate pile. That’s fine too. Maybe you’re setting this up for your father, who’s been taken twice already, and you want nothing to get to him unless we know who sent it. You can do that.</p>
+    <p>We call that receiver’s choice, and it’s the heart of this whole thing.</p>
+    <p>Think about who holds the power today. The sender does. The sender decides when to reach you, how often, and what name to use. You, the receiver, get to clean up afterward. You delete it, you block it, and tomorrow it’s back with a new name.</p>
+    <p>It’s your home. It’s your time. It’s your money they’re after. So the choice ought to be in your hands, before the knock and not after.</p>
+    <p>And I want you to see how big a change that is. It’s a paradigm shift.</p>
+    <p>For thirty years, internet security has meant defense. Everything gets to come at you, and it’s your job to fight off the bad. Firewalls, spam filters, virus scanners, block lists. You’re standing guard against the whole world, all day, every day. And you have to be right every time. The crook only has to be right once.</p>
+    <p>Receiver’s choice turns that around. The question isn’t “What do I have to keep out?” anymore. The question is “Who do I want to let in?”</p>
+    <blockquote>You’re not defending yourself from all the traffic. You’re choosing the traffic you allow.</blockquote>
+    <p>We named our group Choice Working Group, and that’s not an accident. The sender has a choice: carry a passport, or don’t. But the receiver has the last word: open the door, or don’t. The gateway does the checking. You do the choosing.</p>
+    <p>So what does this change? Let me give you three pictures.</p>
+    <p>Picture one. Your mother gets a message that says it’s from her bank. Today, she has to guess. With the passport, there’s a mark on it that says the bank was checked, and this came from the bank. Or there’s no mark. And she knows what that means, the same way she’d know what it means if a man at the door wouldn’t show his badge.</p>
+    <p>Picture two. A crook gets a passport. It’s going to happen. Somebody will slip through. But now he’s signed his name to everything he sent. When the complaints pile up past a set limit, his passport gets revoked. And we want that revocation in a shared list that every provider can check, so he’s not blocked in one place and back in business down the street. He’s blocked everywhere, at once.</p>
+    <p>Today, a crook burns an email address and makes another one in ten seconds. It costs him nothing. We want it to cost him something.</p>
+    <p>Picture three. You run a small business. You’re honest. You send an invoice, and it lands in the junk folder, because the filters can’t tell you from the crooks. A passport gives the honest sender a way to stand up and be recognized. This isn’t just about keeping bad people out. It’s about letting good people in.</p>
+    <p>That’s the whole idea. Somebody checks. Somebody signs. Somebody looks. And you decide.</p>
+  </section>
+
+  <section id="questions">
+    <h2>The hard questions</h2>
+    <p>Now, if I were sitting where you’re sitting, I’d have some questions. I’d have some doubts, too. So let me take the hard ones head on.</p>
+    <h3>“William, isn’t this the end of privacy?”</h3>
+    <p>That’s the right question to ask first. There are people who need to speak without giving their name. A woman hiding from a violent husband. A worker reporting a crooked boss. A person in a country where the wrong opinion gets you locked up. I don’t want to build anything that silences them.</p>
+    <p>So here’s the line we draw. Nobody has to carry a passport. You can still send a message without one. What you can’t do is claim to be somebody you’re not. There’s a difference between a person who says, “I’d rather not tell you my name,” and a person who says, “I’m your bank.” The first one is privacy. The second one is fraud. We’ve let the second one hide behind the first one for thirty years.</p>
+    <p>And a passport doesn’t have to spill your life story. It can say, “This sender has been checked,” without handing over a home address. How much it shows, and to whom, is something we have to get right, and we need privacy people at the table while we do it.</p>
+    <h3>“Isn’t this a government ID for the internet?”</h3>
+    <p>“Passport” is a picture, to help explain the idea. It’s not a little blue book from the State Department. Exactly who runs it, and who watches the people who run it, is one of the most important questions we have in front of us. I don’t think one man ought to answer it. I don’t think one company ought to, either. That’s why this is a working group. The websites did it with a mix of industry bodies and open standards. That’s a good place to start looking.</p>
+    <h3>“What if the system makes a mistake?”</h3>
+    <p>It will. Any system run by human beings will. So there has to be a clear rule for what gets a passport pulled, and it has to be written down where everybody can read it. And there has to be a way to appeal, and to get an honest person back on the air quickly. A lock that you can’t open for the rightful owner is a bad lock.</p>
+    <h3>And then there’s the big one. “What about artificial intelligence?”</h3>
+    <p>This is why I don’t think we can wait.</p>
+    <p>Before long, a great deal of what reaches you won’t be sent by a person at all. It’ll be sent by a software agent. It’ll book the appointment, answer the question, make the sales call. A lot of that is going to be useful. I use these tools myself. I’m not against them.</p>
+    <p>And it’s already started. In August of 2026, Elon Musk’s company put out something called Grok Bot. They call it an AI teammate. It signs in to your apps and your websites, and it keeps working after you’ve walked away from the desk. Other companies, like OpenAI and Anthropic, have agents too. I’m not picking on anybody. It’s impressive work. But when one of those bots reaches out to <em>you</em>, how would you know?</p>
+    <p>But I want to know two things. Am I talking to a machine? And who does that machine work for?</p>
+    <p>So we want the passport to cover them, too. If an AI agent sends you a message, its credential should say so, and it should point back to the person or the company that’s accountable for it. Not “the computer did it.” Somebody owns that computer. Somebody turned it on. Somebody’s name goes on it.</p>
+    <p>And I’d go one step further. Behind every one of those bots is what the engineers call a large language model, an LLM. That’s the brain. I want the passport to name the brain. Is it Grok? Is it ChatGPT? Is it Claude? Which version? So when a bot knocks, it hands the gateway a card that says three things: I’m a machine, this is the model I’m running on, and this is who I work for. Then it’s receiver’s choice again. Maybe you let your pharmacy’s bot in, and you turn the rest away.</p>
+    <p>We put a license plate on a car. The plate doesn’t stop you from driving. It doesn’t tell anybody where you’re going. But if that car runs somebody down, we can find out whose it is. Now we’re about to put millions of new drivers on the road, and not one of them is human. I think they ought to have plates.</p>
+    <p>Have I got every answer? No, I don’t. There are open questions about cost, about how you do this across borders, about how you bring in the big messaging companies that like their walls just the way they are. Those are real. But they’re engineering questions, and they’re policy questions. They’re the kind of questions that people of good will sit down at a table and solve.</p>
+    <p>The one thing I’m sure of is that doing nothing is a decision, too. We’ve been making that decision every year. In 2025 alone, it cost us 20.9 billion dollars.</p>
+  </section>
+
+  <section id="face">
+    <h2>Give it a face</h2>
+    <p>So what am I asking you to do?</p>
+    <p>Three things.</p>
+    <p><strong>First, talk about it.</strong> Go home and ask the people you love whether it’s happened to them. Ask your parents. Ask your neighbor. Ask gently, because there’s a lot of shame out there, and it doesn’t belong to them. If they’ve been hit, help them report it at <a href="https://www.ic3.gov">ic3.gov</a>. Every report counts, because what doesn’t get counted doesn’t get fixed.</p>
+    <p><strong>Second, ask for it.</strong> Ask your internet company a simple question: “Why can’t you tell me who’s sending me this?” Ask your representative in Congress the same thing. We got action on phone calls because people got fed up and said so. It works.</p>
+    <p><strong>Third, help us build it.</strong> If you’re an engineer, we need you. If you’re a lawyer, we need you. If you work for a carrier, or you care about privacy, or you think I’ve got some piece of this dead wrong, then we need you most of all. Come to <a href="https://choicegroup.us">choicegroup.us</a> and join the working group. Bring your doubts with you. They’ll make it better.</p>
+    <p>I’ve spent my working life on networks. And I’ve come to think a network isn’t really made of wire, or glass, or radio waves. It’s made of trust. The wire’s just what the trust runs on.</p>
+    <p>When the trust goes, people stop picking up the phone. They stop answering the message. The daughter really is in trouble, and she calls, and nobody answers, because we’ve all learned not to. That’s what we stand to lose. It’s a lot more than money.</p>
+    <p>My generation built this thing. We gave it speed. We gave it reach. We put it in every pocket on earth. We’re proud of that, and we should be.</p>
+    <p>But we didn’t finish the job. We gave it everything but a face. And now we’ve got the horsepower to finish it.</p>
+    <p>So let’s go back to that knock at the door.</p>
+    <p>It’s evening. You’re at home. Somebody’s knocking. And you ask the same question your mother taught you, and her mother taught her.</p>
+    <blockquote>Who is it?</blockquote>
+    <p>I want to live in a world where the internet can answer you. Where you get a name, and it’s a true one. And where you’re not standing guard against the whole world. You, and nobody else, decide who comes through that door.</p>
+    <p>That’s how we change the face of the internet. We give it one.</p>
+    <p>Thank you.</p>
+  </section>
+  </main>
+
+  <div class="join">
+    <h2>Help us build it</h2>
+    <p>Engineers, lawyers, carriers, privacy advocates and doubters are all welcome.</p>
+    <a href="index.html#signup">Get updates</a>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:16px;"><a href="index.html">&larr; Back to home</a> &nbsp;|&nbsp; <a href="founders.html">Founders</a> &nbsp;|&nbsp; <a href="fraud-problem.html">The Problem</a></div>
+    <div>Sources</div>
+    <ul>
+      <li>The 1993 dog cartoon, by Peter Steiner, The New Yorker, July 5, 1993: <a href="https://en.wikipedia.org/wiki/On_the_Internet,_nobody_knows_you%27re_a_dog">Wikipedia</a></li>
+      <li>FBI 2025 Internet Crime Report figures: <a href="https://www.hstoday.us/subject-matter-areas/cybersecurity/cryptocurrency-and-ai-scams-cost-u-s-almost-21-billion-in-2025-according-to-new-fbi-internet-crime-report/">Homeland Security Today</a>, <a href="https://cyberscoop.com/?p=88509">CyberScoop</a></li>
+      <li>AI-related complaints and losses, and the 2024 total: <a href="https://kutv.com/news/nation-world/americans-lost-over-20-billion-in-2025-to-online-scams-fbi-report-finds-cryptocurrency-online">KUTV</a></li>
+      <li>The half-hour and thirty-second figures are arithmetic on the 2025 totals ($20.877 billion and 1,008,597 complaints), spread evenly over the year</li>
+      <li>Caller ID deadline of June 30, 2021: <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-HH/section-64.6301">47 CFR 64.6301</a></li>
+      <li>A, B and C call grades: <a href="https://www.transunion.com/blog/what-are-the-attestation-levels-for-stir-shaken">TransUnion</a></li>
+      <li>Gmail encryption in 2010: <a href="https://www.imperialviolet.org/2010/06/25/overclocking-ssl.html">Adam Langley, Google</a>, <a href="https://makandracards.com/makandra/949-computational-cost-ssl-connections">figures quoted here</a></li>
+      <li>Signature checks per second on a small chip: Texas Instruments <a href="https://www.ti.com/document-viewer/lit/html/SPRACV1B/GUID-F9A9658F-094E-44C4-BDC8-D7D0621E15D6">AM64x</a> and <a href="https://ti.com/document-viewer/lit/html/SPRAD45/GUID-EF9CF063-8A42-4E76-9985-24F532FF1320">AM62x</a>; <a href="https://openwrt.org/docs/guide-user/perf_and_log/benchmark.openssl">home routers</a> use the same processor family</li>
+      <li>Grok Bot launch, August 11, 2026: <a href="https://thenextweb.com/news/spacexai-grok-bot-ai-agents-cursor">The Next Web</a>, <a href="https://macrumors.com/2026/08/11/grok-bot-macos-ios">MacRumors</a></li>
+    </ul>
+  </footer>
+
+</div>
+</body>
+</html>
